@@ -1,0 +1,24 @@
+
+syntax = "proto3";
+import "google/protobuf/empty.proto";
+
+option java_multiple_files = true;
+option java_package = "com.practice.grpc";
+
+message Employee {
+  int32 id =1;
+  string name = 2;
+  double salary =3;
+}
+
+message EmployeeList {
+  repeated Employee employees = 1;
+}
+
+service EmployeeService {
+  rpc getEmployee(Employee) returns (Employee);
+
+  rpc getAllEmployees(google.protobuf.Empty) returns (EmployeeList);
+
+  rpc subscribeEmployeeUpdates(Employee) returns (stream Employee);
+}
